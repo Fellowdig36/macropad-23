@@ -3,6 +3,6 @@ id: macropad_23sw
 name: Macropad 23
 type: shield
 url: https://github.com/Smartich0ke/macropad-23
-requires: [seeeduino_xiao_ble]
+requires: [xiao_rp2040]
 features:
   - keys
