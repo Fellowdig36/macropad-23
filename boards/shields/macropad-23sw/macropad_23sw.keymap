@@ -5,6 +5,23 @@
 #define BLENDER 1
 
 / {
+    behaviors {
+        tog_on: toggle_layer_on_only {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            display-name = "Toggle Layer On";
+            toggle-mode = "on";
+            locking;
+        };
+        tog_off: toggle_layer_off_only {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            display-name = "Toggle Layer Off";
+            toggle-mode = "off";
+            locking;
+        };
+    };
+    
     keymap {
         compatible = "zmk,keymap";
 
@@ -12,22 +29,24 @@
             bindings = <
     &kp C_PREV &kp C_PLAY_PAUSE &kp C_NEXT
     &kp KP_NUM &kp KP_SLASH &kp KP_ASTERISK &kp KP_MINUS
-    &kp KP_N7 &kp KP_N8 &kp KP_N9 &lt BLENDER PG_UP
+    &kp KP_N7 &kp KP_N8 &kp KP_N9 &to BLENDER
     &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_PLUS
-    &kp KP_N1 &kp KP_N2 &kp KP_N3 &lt BLENDER PG_DN
+    &kp KP_N1 &kp KP_N2 &kp KP_N3 &to BLENDER
     &kp KP_DOT &kp KP_N0 &kp C_VOLUME_DOWN &kp C_VOLUME_UP
             >;
+
         };
 
         blender_layer {
             bindings = <
     &kp F13 &kp F14 &kp F15
     &kp KP_NUM &kp KP_SLASH &kp KP_ASTERISK &kp KP_MINUS
-    &kp KP_N7 &kp KP_N8 &kp KP_N9 &lt DEFAULT PG_UP
+    &kp KP_N7 &kp KP_N8 &kp KP_N9 &to DEFAULT
     &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_PLUS
-    &kp KP_N1 &kp KP_N2 &kp KP_N3 &lt DEFAULT PG_DN
+    &kp KP_N1 &kp KP_N2 &kp KP_N3 &to DEFAULT
     &kp KP_DOT &kp KP_N0 &kp F16 &kp F17
             >;
+
         };
     };
 };
