@@ -1,6 +1,9 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 
+#define DEFAULT 0
+#define BLENDER 1
+
 / {
     keymap {
         compatible = "zmk,keymap";
@@ -9,12 +12,22 @@
             bindings = <
     &kp C_PREV &kp C_PLAY_PAUSE &kp C_NEXT
     &kp KP_NUM &kp KP_SLASH &kp KP_ASTERISK &kp KP_MINUS
-    &kp N7 &kp N8 &kp N9 &kp PG_UP
-    &kp N4 &kp N5 &kp N6 &kp KP_PLUS
-    &kp N1 &kp N2 &kp N3 &kp PG_DN
-    &kp DOT &kp N0 &kp C_VOLUME_DOWN &kp C_VOLUME_UP
+    &kp KP_N7 &kp KP_N8 &kp KP_N9 &lt BLENDER PG_UP
+    &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_PLUS
+    &kp KP_N1 &kp KP_N2 &kp KP_N3 &lt BLENDER PG_DN
+    &kp KP_DOT &kp KP_N0 &kp C_VOLUME_DOWN &kp C_VOLUME_UP
             >;
+        };
 
+        blender_layer {
+            bindings = <
+    &kp F13 &kp F14 &kp F15
+    &kp KP_NUM &kp KP_SLASH &kp KP_ASTERISK &kp KP_MINUS
+    &kp KP_N7 &kp KP_N8 &kp KP_N9 &lt DEFAULT PG_UP
+    &kp KP_N4 &kp KP_N5 &kp KP_N6 &kp KP_PLUS
+    &kp KP_N1 &kp KP_N2 &kp KP_N3 &lt DEFAULT PG_DN
+    &kp KP_DOT &kp KP_N0 &kp F16 &kp F17
+            >;
         };
     };
 };
